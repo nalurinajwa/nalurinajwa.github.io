@@ -1,1 +1,107 @@
-hallo semua
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expense Tracker</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Naluri<span class="highlight">Najwa</span></span>
+                </div>
+                <div class="user-profile">
+                    <span>Halo, Pengguna</span>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- AI Input Section -->
+            <section class="ai-input-section glass-panel">
+                <h2><i class="fa-solid fa-sparkles"></i> Catat Pengeluaran</h2>
+                <p class="subtitle">Ketik saja, AI akan membereskannya. Contoh: "Kopi Kenangan 25rb"</p>
+                <div class="input-wrapper">
+                    <input type="text" id="expenseInput" placeholder="Ceritakan pengeluaranmu hari ini..." autocomplete="off">
+                    <button id="addBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div id="aiFeedback" class="ai-feedback hidden">
+                    <span class="typing-indicator">Memproses...</span>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="card glass-panel summary-card">
+                    <h3>Pengeluaran Hari Ini</h3>
+                    <div class="amount" id="dailyTotal">Rp 0</div>
+                    <div class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12% dari kemarin</div>
+                </div>
+
+                <div class="card glass-panel summary-card">
+                    <h3>Total Bulan Ini</h3>
+                    <div class="amount" id="monthlyTotal">Rp 0</div>
+                    <div class="trend down"><i class="fa-solid fa-check"></i> Hemat</div>
+                </div>
+
+                <!-- Advice Card -->
+                <div class="card glass-panel advice-card">
+                    <h3><i class="fa-solid fa-robot"></i> Saran AI</h3>
+                    <p id="aiAdviceText">Belum ada cukup data untuk memberikan saran. Mulai catat pengeluaranmu!</p>
+                </div>
+            </div>
+
+            <!-- Content Split -->
+            <div class="content-split">
+                <!-- Recent Transactions -->
+                <section class="recent-section glass-panel">
+                    <div class="section-header">
+                        <h3>Riwayat Terbaru</h3>
+                        <button class="icon-btn"><i class="fa-solid fa-filter"></i></button>
+                    </div>
+                    <ul id="transactionList" class="transaction-list">
+                        <!-- Items will be injected here -->
+                        <li class="empty-state">
+                            <i class="fa-solid fa-receipt"></i>
+                            <p>Belum ada transaksi</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Charts -->
+                <section class="chart-section glass-panel">
+                    <h3>Analisis Kategori</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
